@@ -2,7 +2,7 @@
    À l’installation, il met en cache l’interface, le JS/CSS principal et les polices.
    Les appels aux services en ligne et au relais IA ne sont jamais mis en cache. */
 
-const CACHE = 'boussole-v16';
+const CACHE = 'boussole-v17';
 const CORE = ['./', './index.html', './favicon.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 async function precache(cache) {

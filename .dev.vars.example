@@ -1,6 +1,20 @@
-# Copiez ce fichier vers .dev.vars pour « npx wrangler dev ».
+# Copiez ce fichier vers .dev.vars pour « npx wrangler dev » ou « npm run dev ».
 # Ne committez jamais .dev.vars.
 #
+# --- Compte Google, synchronisation Supabase et Google Agenda (voir docs/GOOGLE-SUPABASE-CLOUDFLARE.md) ---
+# URL du projet Supabase : https://<PROJECT_REF>.supabase.co (sans slash final)
+SUPABASE_URL=
+# Clé publique Supabase : anon public ou publishable (sb_publishable_…), jamais service_role
+SUPABASE_ANON_KEY=
+# Client OAuth Web Google Cloud (…apps.googleusercontent.com)
+GOOGLE_CLIENT_ID=
+# Secret du client OAuth Web Google Cloud (GOCSPX-…)
+GOOGLE_CLIENT_SECRET=
+# Clé de chiffrement des jetons Google Agenda : 32 octets aléatoires en base64
+# Générer avec : openssl rand -base64 32
+TOKEN_ENCRYPTION_KEY=
+#
+# --- Outils IA et météo (facultatifs) ---
 # Clé Google Gemini pour les outils IA (facultatif : les outils classiques
 # fonctionnent sans clé).
 GEMINI_API_KEY=

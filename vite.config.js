@@ -1,7 +1,54 @@
 import { defineConfig } from 'vite';
 import { Readable } from 'node:stream';
+import fs from 'node:fs';
+import path from 'node:path';
 import worker from './worker.js';
 import { createLocalShareEnv } from './share/local-adapter.js';
+
+/* En développement, les variables facultatives peuvent être placées dans
+   .dev.vars (même format que Wrangler, ignoré par Git) ou dans
+   l’environnement du terminal. */
+function readDevVars() {
+  const vars = {};
+  try {
+    const file = path.resolve(process.cwd(), '.dev.vars');
+    if (!fs.existsSync(file)) return vars;
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const index = trimmed.indexOf('=');
+      if (index <= 0) continue;
+      const key = trimmed.slice(0, index).trim();
+      let value = trimmed.slice(index + 1).trim();
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      if (key) vars[key] = value;
+    }
+  } catch {
+    /* .dev.vars facultatif */
+  }
+  return vars;
+}
+
+const DEV_VARS = readDevVars();
+const devEnv = (name) => process.env[name] || DEV_VARS[name] || '';
+
+/* Le module de compte (interface, synchronisation, Google Agenda) est branché
+   sur l’application existante sans modifier src/main.js : ce greffon ajoute
+   son import en tête de main.js, en développement comme au build Cloudflare. */
+function accountBootPlugin() {
+  return {
+    name: 'boussole-account-boot',
+    enforce: 'pre',
+    transform(code, id) {
+      const cleanId = id.split('?')[0].replace(/\\/g, '/');
+      if (!cleanId.endsWith('/src/main.js')) return null;
+      if (code.includes("./lib/account-boot.js")) return null;
+      return { code: `import './lib/account-boot.js';\n${code}`, map: null };
+    },
+  };
+}
 
 /* En développement, Vite ne sert pas worker.js. Ce petit relais appelle le
    même gestionnaire que la production pour que les outils Web, le relais IA
@@ -17,12 +64,17 @@ function pageRelayPlugin() {
       server.middlewares.use(async (req, res, next) => {
         const pathname = (req.url || '').split('?')[0];
         const isAiRoute = pathname === '/api/fetch' || pathname === '/api/ai' || pathname === '/api/weather';
+        const isAccountRoute = pathname === '/api/account/config'
+          || pathname === '/api/account/status'
+          || pathname === '/api/calendar/connect'
+          || pathname === '/api/calendar/sync'
+          || pathname === '/api/calendar/disconnect';
         const isShareRoute = pathname === '/api/share/config'
           || pathname === '/api/links' || pathname.startsWith('/api/links/')
           || pathname === '/s' || pathname.startsWith('/s/')
           || pathname === '/api/transfers' || pathname.startsWith('/api/transfers/')
           || pathname === '/t' || pathname.startsWith('/t/');
-        if (!isAiRoute && !isShareRoute) return next();
+        if (!isAiRoute && !isShareRoute && !isAccountRoute) return next();
         try {
           // Derrière le proxy de prévisualisation, l’en-tête Host est l’adresse
           // interne du serveur Vite. On reconstruit l’origine publique à partir
@@ -74,6 +126,11 @@ function pageRelayPlugin() {
             AI_PROVIDER: process.env.AI_PROVIDER || '',
             CLE_API_METEO: process.env.CLE_API_METEO || '',
             METEO_PROVIDER: process.env.METEO_PROVIDER || '',
+            SUPABASE_URL: devEnv('SUPABASE_URL'),
+            SUPABASE_ANON_KEY: devEnv('SUPABASE_ANON_KEY'),
+            GOOGLE_CLIENT_ID: devEnv('GOOGLE_CLIENT_ID'),
+            GOOGLE_CLIENT_SECRET: devEnv('GOOGLE_CLIENT_SECRET'),
+            TOKEN_ENCRYPTION_KEY: devEnv('TOKEN_ENCRYPTION_KEY'),
             DB: localShare?.DB,
             FILES: localShare?.FILES,
             BOUSSOLE_DEV: localShare ? '1' : '',
@@ -113,7 +170,7 @@ function pageRelayPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [pageRelayPlugin()],
+  plugins: [accountBootPlugin(), pageRelayPlugin()],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

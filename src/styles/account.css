@@ -1,0 +1,691 @@
+/* Boussole — Compte Google, synchronisation Supabase et Google Agenda. */
+
+.xb-account-dot {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--xb-bg, #fbfaf6);
+  border-radius: 999px;
+  background: #1f9d55;
+  box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.08);
+}
+
+.xb-iconbtn.is-signed-in {
+  color: var(--ink);
+}
+
+.xb-iconbtn.is-busy > .icon {
+  animation: account-spin 1s linear infinite;
+}
+
+@keyframes account-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.account-spin {
+  animation: account-spin 0.9s linear infinite;
+}
+
+.account-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.account-panel h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 760;
+  line-height: 1.22;
+}
+
+.account-panel p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.account-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--yellow-soft), #fff 58%);
+}
+
+.account-hero__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.account-hero__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.account-hero p {
+  margin-top: 4px;
+  color: #4d4a43;
+}
+
+.account-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  border: 1.5px dashed var(--line-light);
+  border-radius: 16px;
+  color: var(--muted);
+}
+
+.account-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 13px;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+.account-alert > .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.account-alert--error {
+  border-color: var(--red-ink);
+  background: var(--red-soft);
+  color: var(--red-ink);
+  font-weight: 650;
+}
+
+.account-alert--warn {
+  border-color: var(--yellow-deep);
+  background: var(--yellow-soft);
+  color: #4a3a00;
+}
+
+.account-alert code,
+.account-panel code {
+  padding: 1px 5px;
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  background: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.account-signin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.account-signin__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-signin__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.account-google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 11px 20px;
+  border: 2px solid #1f1f1f;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f1f1f;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(17, 17, 17, 0.18);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.account-google-btn:hover {
+  background: #f8f7f3;
+  box-shadow: 0 4px 10px rgba(17, 17, 17, 0.12);
+  transform: translateY(-1px);
+}
+
+.account-google-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.account-google-btn .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.account-google-logo {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.account-fineprint,
+.account-note,
+.account-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12.8px !important;
+  line-height: 1.5 !important;
+}
+
+.account-fineprint > .icon,
+.account-note > .icon,
+.account-meta > .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.account-note {
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-light);
+  border-radius: 12px;
+  background: var(--ink-soft);
+  color: #4d4a43;
+}
+
+.account-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.account-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 14px;
+  border: 1.5px solid var(--line-light);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.account-feature > .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--blue-dark);
+}
+
+.account-feature strong {
+  font-size: 13.5px;
+}
+
+.account-feature span {
+  color: var(--muted);
+  font-size: 12.6px;
+  line-height: 1.5;
+}
+
+.account-config-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 12.8px;
+  font-weight: 650;
+}
+
+.account-config-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.account-config-status .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.account-config-status .is-ok {
+  color: #157347;
+}
+
+.account-config-status .is-todo {
+  color: #946200;
+}
+
+.account-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 2px dashed var(--ink);
+  border-radius: 18px;
+  background: var(--ink-soft);
+}
+
+.account-setup__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.account-setup__head > .icon {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.account-setup__head p {
+  margin-top: 4px;
+  color: #4d4a43;
+}
+
+.account-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--line-light);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.account-checklist li > .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.account-checklist li.is-ok > .icon {
+  color: #157347;
+}
+
+.account-checklist li.is-todo > .icon {
+  color: #946200;
+}
+
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--blue-soft);
+  object-fit: cover;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+
+.account-avatar--initial {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.account-identity__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.account-identity__text h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-identity__text p {
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 4px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.account-pill .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.account-pill--green {
+  border-color: #157347;
+  background: #e6f6ec;
+  color: #0f5a37;
+}
+
+.account-pill--blue {
+  border-color: var(--blue-dark);
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+}
+
+.account-pill--red {
+  border-color: var(--red-ink);
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+.account-pill--muted {
+  border-color: #8e897f;
+  background: var(--ink-soft);
+  color: #5c5952;
+}
+
+.account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--line-light);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.account-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.account-card__title {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.account-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  background: var(--ink-soft);
+}
+
+.account-card__icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.account-card__title p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account-card .info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 0;
+}
+
+.account-card .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+.account-card .btn .account-google-logo {
+  width: 17px;
+  height: 17px;
+}
+
+.account-card--danger {
+  border-color: #e8b9b1;
+  background: #fffaf9;
+}
+
+.account-card--danger .account-card__icon {
+  border-color: var(--red-ink);
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+.account-danger-btn {
+  border-color: var(--red-ink) !important;
+  color: var(--red-ink) !important;
+  box-shadow: 2px 2px 0 var(--red-ink) !important;
+}
+
+.account-danger-btn.is-armed {
+  background: var(--red-ink) !important;
+  color: #fff !important;
+}
+
+.account-calendar-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.account-source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.account-source-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1.5px solid var(--line-light);
+  border-radius: 999px;
+  background: var(--ink-soft);
+  color: #3f3c36;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-source-chips .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.account-guide-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.account-guide-link .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ----------------------- Barre Google Agenda dans un outil ---------------- */
+
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line-light);
+  border-radius: 13px;
+  background: var(--ink-soft);
+}
+
+.cal-toolbar__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #44413b;
+  font-size: 12.8px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.cal-toolbar__text > .icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--blue-dark);
+}
+
+.cal-toolbar__text.is-error {
+  color: var(--red-ink);
+}
+
+.cal-toolbar__text.is-error > .icon {
+  color: var(--red-ink);
+}
+
+.cal-toolbar .btn {
+  flex: none;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cal-toolbar .btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 700px) {
+  .account-features {
+    grid-template-columns: 1fr;
+  }
+
+  .account-signin {
+    padding: 16px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .account-card,
+  .account-setup {
+    padding: 14px;
+  }
+
+  .account-identity {
+    flex-wrap: wrap;
+  }
+
+  .account-hero {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .xb-topbar__actions {
+    gap: 0;
+  }
+
+  .xb-topbar__actions .xb-iconbtn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 350px) {
+  .xb-brand__word {
+    display: none;
+  }
+
+  .xb-topbar__actions .xb-iconbtn {
+    width: 37px;
+    height: 37px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-spin,
+  .xb-iconbtn.is-busy > .icon {
+    animation: none;
+  }
+
+  .account-google-btn {
+    transition: none;
+  }
+}

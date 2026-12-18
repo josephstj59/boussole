@@ -4,6 +4,8 @@
    - /api/weather : relais météo (voir ai/weather-proxy.js).
    - /api/links, /s/:slug, /api/transfers, /t/:id : partage et liens
      (voir share/router.js ; stockage D1 + R2, sans IA).
+   - /api/account/*, /api/calendar/* : compte Google, synchronisation
+     Supabase et Google Agenda (voir account/router.js).
    La clé API reste dans l’environnement du Worker et n’est jamais envoyée
    au navigateur. */
 
@@ -11,6 +13,7 @@ import { handleFetch, jsonError } from './ai/fetch-proxy.js';
 import { handleAI } from './ai/relay.js';
 import { handleWeather } from './ai/weather-proxy.js';
 import { handleShare } from './share/router.js';
+import { handleAccount } from './account/router.js';
 
 export { isPrivateHost, jsonError } from './ai/fetch-proxy.js';
 export { handleWeather, resetWeatherCache, weatherApiToWmo, owmToWmo } from './ai/weather-proxy.js';
@@ -20,6 +23,7 @@ export { handleWeather, resetWeatherCache, weatherApiToWmo, owmToWmo } from './a
 export { handleAI, getAIStatus, resetAICache } from './ai/relay.js';
 export { handleShare } from './share/router.js';
 export { cleanupShareStorage } from './share/db.js';
+export { handleAccount } from './account/router.js';
 
 const SHARE_PAGE_PATHS = /^\/(?:t|s)(?:\/|$)/;
 
@@ -37,6 +41,14 @@ export default {
     }
     if (url.pathname === '/api/weather') {
       return handleWeather(request, env);
+    }
+    const isAccountRoute = url.pathname === '/api/account/config'
+      || url.pathname === '/api/account/status'
+      || url.pathname === '/api/calendar/connect'
+      || url.pathname === '/api/calendar/sync'
+      || url.pathname === '/api/calendar/disconnect';
+    if (isAccountRoute) {
+      return handleAccount(request, env, ctx, url);
     }
     const isShareRoute = url.pathname === '/api/share/config'
       || url.pathname === '/api/links' || url.pathname.startsWith('/api/links/')
