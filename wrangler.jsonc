@@ -1,0 +1,26 @@
+{
+  // Configuration Cloudflare Workers de Boussole.
+  // Le Worker sert l’API (/api/ai, /api/fetch, /api/weather, partage /s/:slug
+  // et /t/:id) et les fichiers statiques construits dans ./dist par Vite.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "boussole",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  // Les identifiants sont omis volontairement : Wrangler crée la base D1 et
+  // le bucket R2 au premier déploiement, puis les relie au Worker les fois
+  // suivantes (provisionnement automatique Cloudflare).
+  "d1_databases": [
+    { "binding": "DB" }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES" }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

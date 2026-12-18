@@ -1,0 +1,103 @@
+/* Informatique & web — styles des petits outils techniques */
+
+.tech-status {
+  min-height: 1.3em;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tech-status[data-tone="error"] {
+  color: var(--red-ink);
+}
+
+.tech-status[data-tone="success"] {
+  color: var(--blue-dark);
+}
+
+.regex-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.regex-flags .check {
+  margin: 0;
+}
+
+.regex-highlight {
+  max-height: 260px;
+  overflow: auto;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.regex-highlight mark {
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.contrast-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 120px;
+  margin: 4px 0 14px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.contrast-preview strong {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.contrast-preview span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input--color {
+  height: 48px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.file-placeholder {
+  margin: 0;
+  padding: 20px 16px;
+  border: 2px dashed var(--line-light);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.file-placeholder--error {
+  color: var(--red-ink);
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+@media (max-width: 560px) {
+  .contrast-preview strong {
+    font-size: 21px;
+  }
+}

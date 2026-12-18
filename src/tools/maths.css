@@ -1,0 +1,129 @@
+/* Boussole — calculatrices et graphique */
+
+.calc-pad {
+  align-self: start;
+}
+
+.calc-pad:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.calc-key {
+  min-height: 54px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.calc-key:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.calc-key:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.calc-key--operator {
+  background: var(--yellow);
+}
+
+.calc-key--equals {
+  grid-column: span 3;
+  background: var(--blue);
+  color: #fff;
+}
+
+.calc-key--clear {
+  background: var(--red-soft);
+  color: var(--red-ink);
+  font-size: 16px;
+}
+
+.calc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.calc-meta kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line-light);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.calc-result {
+  min-width: 0;
+}
+
+.calc-expression {
+  min-height: 22px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.calc-display {
+  min-height: 1.2em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.graph-card {
+  min-width: 0;
+}
+
+.graph-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.result-sub.is-error {
+  color: var(--red-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .calc-key {
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .calc-keys {
+    gap: 6px;
+  }
+}

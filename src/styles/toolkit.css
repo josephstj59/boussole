@@ -1,0 +1,722 @@
+/* ==========================================================================
+   Boussole — styles des outils générés, listes locales et petits widgets
+   ========================================================================== */
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.control-grid > .field {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.control-grid > .field--wide {
+  grid-column: 1 / -1;
+}
+
+.tool-form > .control-grid + .field,
+.tool-form > .control-grid + .note,
+.tool-form > .field + .control-grid,
+.text-result-card .tool-actions {
+  margin-top: 16px;
+}
+
+/* ------------------------------- Texte long ------------------------------ */
+
+.text-output {
+  margin: 0 0 12px;
+  padding: 16px;
+  min-height: 132px;
+  max-height: 440px;
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.text-output:not(.has-content) {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.text-output__note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.text-output__note.is-error {
+  color: var(--red-ink);
+}
+
+.text-result-card .btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ------------------------------- Listes locales -------------------------- */
+
+.tracker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tracker__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tracker-stats {
+  margin: 0;
+}
+
+.tracker-progress {
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.tracker-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.tracker-progress-item.is-complete .tracker-progress > span {
+  background: var(--ink);
+}
+
+.tracker-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ink-soft);
+}
+
+.tracker-add .field {
+  margin-bottom: 0;
+  min-width: 140px;
+}
+
+.tracker-add__main {
+  flex: 1 1 230px;
+}
+
+.tracker-add__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.tracker-add__fields .field {
+  flex: 1 1 130px;
+}
+
+.tracker-add--notes,
+.tracker-add--progress {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tracker-add__btn {
+  flex: none;
+  padding: 11px 18px;
+}
+
+.tracker-add--notes .tracker-add__btn,
+.tracker-add--progress .tracker-add__btn {
+  align-self: flex-start;
+}
+
+.tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tracker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tracker-item.is-done {
+  background: var(--ink-soft);
+}
+
+.tracker-item.is-done .tracker-item__text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.tracker-check {
+  width: 27px;
+  height: 27px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.tracker-check[aria-checked="true"] {
+  background: var(--blue);
+}
+
+.tracker-check .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.tracker-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tracker-item__text {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tracker-item__text--static {
+  cursor: default;
+}
+
+.tracker-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tracker-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tracker-del,
+.tracker-mini {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tracker-del:hover {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+.tracker-mini {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+
+.tracker-mini:hover {
+  background: var(--yellow);
+}
+
+.tracker-mini--danger:hover {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+.tracker-del .icon,
+.tracker-mini .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.tracker-empty {
+  margin: 0;
+  padding: 22px 16px;
+  border: 2px dashed var(--line-light);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tracker__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 18px;
+}
+
+.tracker-amount {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+.tracker-item--ledger {
+  align-items: center;
+}
+
+/* Notes */
+
+.tracker-note {
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tracker-note__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tracker-note h3 {
+  margin: 0 0 2px;
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.tracker-note small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tracker-note p {
+  margin: 8px 0 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Kanban */
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kanban__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ink-soft);
+}
+
+.kanban__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kanban__head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.kanban__count {
+  min-width: 26px;
+  padding: 1px 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.kanban__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 58px;
+}
+
+.kanban__card {
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.kanban__card p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.kanban__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.kanban__empty {
+  margin: 6px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.kanban__add {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.kanban__add .input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 13.5px;
+}
+
+.kanban__add .btn {
+  padding: 8px 10px;
+  box-shadow: none;
+}
+
+/* Progression */
+
+.tracker-progress-item {
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tracker-progress-item.is-complete {
+  background: var(--blue-soft);
+}
+
+.tracker-progress-item__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tracker-progress-item__top h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.tracker-progress-item__top .status-pill {
+  flex: none;
+}
+
+.tracker-progress-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tracker-progress-item__value {
+  font-size: 14px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Habitudes */
+
+.habits {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.habits__days,
+.habits__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) repeat(7, 34px) 46px 30px;
+  align-items: center;
+  gap: 6px;
+  min-width: 500px;
+}
+
+.habits__days {
+  padding: 2px 6px 8px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.habits__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.habits__day.is-today b {
+  color: var(--red-ink);
+}
+
+.habits__row {
+  margin-top: 6px;
+  padding: 8px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.habits__name {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.habit-day {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.habit-day .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.habit-day.is-done {
+  background: var(--blue);
+}
+
+.habit-day.is-today {
+  box-shadow: 0 0 0 2px var(--yellow);
+}
+
+.habits__streak {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* --------------------------- Widgets réutilisables ----------------------- */
+
+.file-drop {
+  display: block;
+  padding: 20px 16px;
+  border: 2px dashed var(--ink);
+  border-radius: 16px;
+  background: var(--ink-soft);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.file-drop:hover,
+.file-drop:focus-within {
+  background: var(--yellow-soft);
+}
+
+.file-drop input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.file-drop__icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.file-drop strong {
+  display: block;
+  font-size: 15px;
+}
+
+.file-drop small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.preview-box img,
+.preview-box canvas,
+.preview-box svg {
+  max-width: 100%;
+  max-height: 300px;
+  display: block;
+  object-fit: contain;
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1.5px solid var(--line-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--ink-soft);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.section-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.result-card .btn--sm {
+  padding: 9px 14px;
+  font-size: 13.5px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 700px) {
+  .control-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .kanban__col {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .tracker-add__btn {
+    width: 100%;
+  }
+}

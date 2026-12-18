@@ -1,0 +1,20 @@
+# Copiez ce fichier vers .dev.vars pour « npx wrangler dev ».
+# Ne committez jamais .dev.vars.
+#
+# Clé Google Gemini pour les outils IA (facultatif : les outils classiques
+# fonctionnent sans clé).
+GEMINI_API_KEY=
+# Fournisseur alternatif compatible OpenAI (facultatif).
+ARK_API_KEY=
+# Clé du service météo (facultatif).
+CLE_API_METEO=
+# Filtrage des liens courts (facultatif).
+SAFE_BROWSING_API_KEY=
+# Surcharges facultatives des modèles.
+GEMINI_MODEL=
+GEMINI_IMAGE_MODEL=
+GEMINI_TTS_MODEL=
+GEMINI_TTS_VOICE=
+ARK_MODEL=
+AI_PROVIDER=
+METEO_PROVIDER=

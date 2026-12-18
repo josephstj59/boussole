@@ -1,0 +1,250 @@
+.voyage-plan,
+.travel-split,
+.travel-journal,
+.travel-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.voyage-plan__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ink-soft);
+}
+
+.voyage-plan__form .field {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.voyage-plan__form .btn {
+  padding: 11px 16px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.voyage-plan__title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.voyage-plan__title .kicker {
+  margin-bottom: 2px;
+}
+
+.voyage-plan__title h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.1;
+}
+
+.voyage-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.voyage-day {
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.voyage-day__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.voyage-day__num {
+  display: inline-flex;
+  padding: 2px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.voyage-day__date {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.voyage-day .textarea {
+  min-height: 92px;
+  font-size: 14px;
+}
+
+/* Partage des dépenses */
+
+.split-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.split-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px 4px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--blue-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.split-person__del {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.split-person__del:hover {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+.split-person__del .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.split-summary,
+.split-settlements {
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.split-summary h3,
+.split-settlements h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.split-settlements ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.split-settlements li {
+  margin: 4px 0;
+}
+
+.split-positive {
+  color: #1f6b3a;
+}
+
+.split-negative {
+  color: var(--red-ink);
+}
+
+/* Compte à rebours */
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdown-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 104px;
+  padding: 12px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+
+.countdown-tile strong {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-tile span {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.countdown-status {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 5px solid var(--blue);
+  background: var(--blue-soft);
+  font-weight: 650;
+}
+
+.countdown-status.is-past {
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+
+@media (max-width: 760px) {
+  .voyage-plan__form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .voyage-plan__form .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .voyage-plan__form .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .voyage-days {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .voyage-plan__form {
+    grid-template-columns: 1fr;
+  }
+
+  .voyage-plan__form .field:first-child,
+  .voyage-plan__form .btn {
+    grid-column: auto;
+  }
+}

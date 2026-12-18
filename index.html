@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Boussole — 590 outils pratiques, dont 78 outils IA</title>
+    <meta
+      name="description"
+      content="Boussole réunit 590 outils pratiques dans 25 dossiers thématiques, dont 78 outils IA : calculs, argent, PDF, images, audio, vidéo, web, cuisine, voyage, jeux… Recherche instantanée, sans compte, directement dans votre navigateur."
+    />
+    <meta property="og:title" content="Boussole — 590 outils rangés par dossiers" />
+    <meta
+      property="og:description"
+      content="Une barre de recherche et des dossiers thématiques : 590 outils pratiques et gratuits, dont 78 outils IA. Sans compte, directement dans le navigateur."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script>
+      try {
+        if (localStorage.getItem('boussole:theme:v1') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#recherche">Aller à la recherche</a>
+
+    <header class="xb-topbar">
+      <div class="xb-container xb-topbar__inner">
+        <a class="xb-brand" href="#accueil" data-home-link aria-label="Boussole — retour aux dossiers">
+          <svg class="xb-brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#111111" />
+            <circle cx="24" cy="24" r="16.5" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5" />
+            <path d="M24 5.5 29.2 21.8 24 24 18.8 21.8Z" fill="#FFD02E" />
+            <path d="M42.5 24 26.2 29.2 24 24 26.2 18.8Z" fill="#F0442D" />
+            <path d="M24 42.5 18.8 26.2 24 24 29.2 26.2Z" fill="#2B59FF" />
+            <path d="M5.5 24 21.8 18.8 24 24 21.8 29.2Z" fill="#FFFFFF" />
+            <circle cx="24" cy="24" r="3.8" fill="#111111" stroke="#FFFFFF" stroke-width="2" />
+          </svg>
+          <span class="xb-brand__word">Boussole</span>
+        </a>
+        <div class="xb-topbar__actions">
+          <button type="button" class="xb-iconbtn" data-random-tool aria-label="Ouvrir un outil au hasard" title="Outil au hasard">
+            <span data-icon="Dices"></span>
+          </button>
+          <button type="button" class="xb-iconbtn" id="nav-favorites" aria-label="Mes favoris" title="Mes favoris">
+            <span data-icon="Star"></span>
+            <span class="xb-badge" id="fav-badge" hidden>0</span>
+          </button>
+          <button type="button" class="xb-iconbtn" id="theme-toggle" aria-label="Activer le mode sombre" title="Mode sombre">
+            <span data-icon="Moon"></span>
+          </button>
+          <button type="button" class="xb-iconbtn" id="nav-help" aria-label="Aide, mon espace et informations" title="Aide et informations">
+            <span data-icon="CircleHelp"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="xb-main" id="contenu">
+      <!-- ============================== ACCUEIL ============================== -->
+      <section class="xb-view" id="view-home" aria-labelledby="home-title">
+        <div class="xb-container">
+          <h1 class="sr-only" id="home-title">Boussole — rechercher un outil ou ouvrir un dossier</h1>
+          <form class="xb-search" id="recherche" role="search" autocomplete="off">
+            <span data-icon="Search"></span>
+            <label class="sr-only" for="home-search">Rechercher un outil, une fonction, un mot-clé ou un dossier</label>
+            <input
+              id="home-search"
+              name="q"
+              type="search"
+              placeholder="Rechercher un outil, une fonction…"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+            <button type="button" class="xb-search__clear" id="home-search-clear" hidden aria-label="Effacer la recherche" title="Effacer">
+              <span data-icon="X"></span>
+            </button>
+            <kbd class="xb-search__kbd" title="Raccourci clavier : /">/</kbd>
+          </form>
+
+          <nav class="xb-folders" id="folder-grid" aria-label="Dossiers d’outils"></nav>
+
+          <div class="xb-search-results" id="home-results" hidden>
+            <div class="xb-results-head">
+              <p class="xb-results-count" id="home-results-count" role="status" aria-live="polite"></p>
+              <button type="button" class="xb-textbtn" id="home-results-reset">
+                <span data-icon="X"></span><span>Effacer la recherche</span>
+              </button>
+            </div>
+            <div class="xb-tools" id="home-tool-grid"></div>
+            <div class="xb-empty" id="home-empty" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= DOSSIER, FAVORIS, HISTORIQUE ================ -->
+      <section class="xb-view" id="view-collection" aria-labelledby="collection-title" hidden>
+        <div class="xb-container">
+          <button type="button" class="xb-back" id="collection-back">
+            <span data-icon="ArrowLeft"></span><span>Tous les dossiers</span>
+          </button>
+          <header class="xb-collection-head">
+            <span class="xb-collection-icon accent-blue" id="collection-icon" aria-hidden="true"></span>
+            <div class="xb-collection-titles">
+              <h1 id="collection-title">Dossier</h1>
+              <p class="xb-collection-subtitle" id="collection-subtitle"></p>
+            </div>
+          </header>
+          <div class="xb-collection-extra" id="collection-extra" hidden></div>
+          <div class="xb-collection-tools">
+            <div class="xb-foldersearch">
+              <span data-icon="Search"></span>
+              <label class="sr-only" for="collection-search">Rechercher dans ce dossier</label>
+              <input id="collection-search" type="search" placeholder="Rechercher dans ce dossier…" autocomplete="off" spellcheck="false" />
+              <button type="button" class="xb-foldersearch__clear" id="collection-search-clear" hidden aria-label="Effacer la recherche">
+                <span data-icon="X"></span>
+              </button>
+            </div>
+            <p class="xb-collection-count" id="collection-count" role="status" aria-live="polite"></p>
+          </div>
+          <div class="xb-tools" id="collection-grid"></div>
+          <div class="xb-empty" id="collection-empty" hidden></div>
+        </div>
+      </section>
+
+      <!-- ========================= CONVERTISSEURS PAR FAMILLE ================== -->
+      <section class="xb-view" id="view-converters" aria-labelledby="converters-title" hidden>
+        <div class="xb-container">
+          <button type="button" class="xb-back" id="converters-back">
+            <span data-icon="ArrowLeft"></span><span>Tous les convertisseurs</span>
+          </button>
+          <header class="xb-collection-head">
+            <span class="xb-collection-icon accent-blue" id="converters-icon" aria-hidden="true"></span>
+            <div class="xb-collection-titles">
+              <p class="xb-kicker">Convertisseurs de fichiers</p>
+              <h1 id="converters-title">Convertisseurs</h1>
+              <p class="xb-collection-subtitle" id="converters-subtitle"></p>
+            </div>
+          </header>
+          <nav class="cvw-tabs" id="cvw-tabs" aria-label="Familles de conversion"></nav>
+          <div id="cvw-workspace"></div>
+        </div>
+      </section>
+
+      <!-- ============================== STUDIO IA ============================= -->
+      <section class="xb-view" id="view-studio" aria-labelledby="studio-title" hidden>
+        <div class="xb-container">
+          <button type="button" class="xb-back" id="studio-back">
+            <span data-icon="ArrowLeft"></span><span>Tous les dossiers</span>
+          </button>
+          <header class="xb-collection-head">
+            <span class="xb-collection-icon accent-blue" id="studio-icon" aria-hidden="true"></span>
+            <div class="xb-collection-titles">
+              <p class="xb-kicker">Studio IA</p>
+              <h1 id="studio-title">Les 78 outils IA</h1>
+              <p class="xb-collection-subtitle">
+                Assistant, météo intelligente, documents, web et SEO, images, audio, vidéo, quotidien et insolites. Chaque outil reste rangé dans son dossier thématique ; ce studio les réunit par famille.
+              </p>
+            </div>
+          </header>
+          <div class="xb-studio-status ia-hub__statusbar" id="studio-status"></div>
+          <div class="xb-studio-panel">
+            <div class="xb-foldersearch">
+              <span data-icon="Search"></span>
+              <label class="sr-only" for="ia-hub-search">Rechercher un outil IA</label>
+              <input id="ia-hub-search" type="search" placeholder="Rechercher un outil IA : assistant, météo, PDF, image, YouTube, recette…" autocomplete="off" spellcheck="false" />
+              <button type="button" class="xb-foldersearch__clear" id="studio-search-clear" hidden aria-label="Effacer la recherche">
+                <span data-icon="X"></span>
+              </button>
+            </div>
+            <div class="ia-hub__chips" id="ia-hub-families" role="group" aria-label="Filtrer les outils IA par famille"></div>
+            <div class="ia-hub__actions">
+              <button type="button" class="fav-filter" id="ia-fav-toggle" aria-pressed="false">
+                <span data-icon="Star"></span><span>Mes favoris IA</span>
+              </button>
+              <button type="button" class="fav-filter" id="ia-history-toggle" aria-pressed="false">
+                <span data-icon="History"></span><span>Historique IA</span>
+              </button>
+              <span class="ia-hub__count" id="ia-hub-count"></span>
+            </div>
+            <div class="ia-hub__history" id="ia-hub-history" hidden></div>
+          </div>
+          <div class="xb-tools" id="studio-grid"></div>
+          <div class="xb-empty" id="studio-empty" hidden></div>
+          <div class="ia-hub__legacy xb-studio-legacy" id="ia-hub-legacy"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================= MODALE ================================ -->
+    <dialog class="tool-dialog" id="tool-dialog" aria-labelledby="tool-title">
+      <div class="tool-modal accent-blue" id="tool-modal">
+        <div class="tool-modal__bar">
+          <div class="tool-modal__identity">
+            <span class="tool-modal__icon" id="tool-modal-icon" aria-hidden="true"></span>
+            <div class="tool-modal__titles">
+              <span class="tool-modal__cat" id="tool-modal-cat"></span>
+              <h2 id="tool-title">Outil</h2>
+            </div>
+          </div>
+          <div class="tool-modal__controls">
+            <button type="button" class="fav-btn fav-btn--modal" id="tool-fav" aria-pressed="false" aria-label="Ajouter aux favoris" title="Ajouter aux favoris">
+              <span data-icon="Star"></span>
+            </button>
+            <button type="button" class="close-btn" id="tool-close" aria-label="Fermer la fenêtre" title="Fermer (Échap)">
+              <span data-icon="X"></span>
+            </button>
+          </div>
+        </div>
+        <p class="tool-modal__intro" id="tool-intro"></p>
+        <div class="tool-tags" id="tool-tags" aria-label="Mots-clés de l’outil"></div>
+        <div class="tool-modal__body" id="tool-body"></div>
+        <div class="tool-modal__footer">
+          <div class="tool-rating">
+            <span class="tool-rating__label">Votre note <small>(sur cet appareil)</small> :</span>
+            <div class="rating-stars" id="rating-stars" role="group" aria-label="Noter cet outil de 1 à 5 étoiles"></div>
+            <span class="tool-rating__note" id="rating-note" aria-live="polite"></span>
+          </div>
+          <div class="tool-related" id="tool-related" hidden>
+            <span class="tool-related__label">Outils similaires :</span>
+            <div class="tool-related__list" id="tool-related-list"></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================================= INFOS ================================= -->
+    <dialog class="tool-dialog info-dialog" id="info-dialog" aria-labelledby="info-title">
+      <div class="tool-modal info-modal" id="info-modal">
+        <div class="tool-modal__bar">
+          <div class="tool-modal__identity">
+            <span class="tool-modal__icon" id="info-icon" aria-hidden="true"></span>
+            <div class="tool-modal__titles">
+              <span class="tool-modal__cat">BOUSSOLE</span>
+              <h2 id="info-title">Aide</h2>
+            </div>
+          </div>
+          <div class="tool-modal__controls">
+            <button type="button" class="close-btn" id="info-close" aria-label="Fermer la fenêtre" title="Fermer (Échap)">
+              <span data-icon="X"></span>
+            </button>
+          </div>
+        </div>
+        <div class="info-tabs" id="info-tabs" role="group" aria-label="Rubriques d’information"></div>
+        <div class="info-content" id="info-content"></div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <div class="noscript">Activez JavaScript pour utiliser les outils de Boussole.</div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

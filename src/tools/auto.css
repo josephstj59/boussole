@@ -1,0 +1,6 @@
+/* Auto & déplacements — les outils reposent sur les composants communs.
+   Ce fichier garde un point d’entrée pour les ajustements propres au module. */
+
+.auto-tool .tracker-add__fields {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,49 @@
+.deadline-tool .tracker {
+  gap: 14px;
+}
+
+.deadline-add {
+  align-items: flex-end;
+}
+
+.deadline-item {
+  align-items: center;
+}
+
+.deadline-item.is-expired {
+  background: var(--red-soft);
+}
+
+.deadline-item__title {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.deadline-item__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex: none;
+}
+
+.deadline-item__status small {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .deadline-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .deadline-item__status {
+    align-items: flex-start;
+    margin-left: 39px;
+  }
+}

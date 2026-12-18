@@ -1,0 +1,336 @@
+/* Maison & quotidien — compléments aux styles communs de Boussole. */
+
+/* Les résultats longs (menus, recettes) ne doivent jamais élargir la page. */
+.text-result-card {
+  min-width: 0;
+}
+
+.text-output {
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.week-planner-tool,
+.meal-planner-tool,
+.stock-tool,
+.expiry-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.week-planner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.plan-day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.plan-day__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plan-day__head h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.plan-day__count {
+  flex: none;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.plan-day__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-day__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.plan-day__item .tracker-check {
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+}
+
+.plan-day__item .tracker-check .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.plan-day__text {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.plan-day__item.is-done .plan-day__text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.plan-day__item .tracker-del {
+  width: 24px;
+  height: 24px;
+}
+
+.plan-day__item .tracker-del .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.plan-day__empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.plan-day__add {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.plan-day__add .input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.plan-day__add .btn {
+  padding: 8px 10px;
+  box-shadow: none;
+}
+
+.tracker-footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.tracker-footnote .icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+/* Gestionnaire de repas */
+
+.meal-week {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.meal-day {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.meal-day h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.meal-day .field {
+  margin-bottom: 8px;
+}
+
+.meal-day .field:last-child {
+  margin-bottom: 0;
+}
+
+.meal-day label {
+  font-size: 12px;
+}
+
+.meal-day .input {
+  padding: 9px 10px;
+  font-size: 13.5px;
+}
+
+/* Planning de lessive */
+
+.laundry-plan {
+  margin-top: 16px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ink-soft);
+}
+
+.laundry-plan__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.laundry-plan__head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.laundry-plan__head .section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.laundry-plan .tracker-list {
+  margin-bottom: 8px;
+}
+
+.laundry-plan .tracker-item {
+  background: #fff;
+}
+
+/* Frigo et dates de péremption */
+
+.expiry-add {
+  align-items: flex-end;
+}
+
+.expiry-add .field {
+  flex: 1 1 160px;
+}
+
+.expiry-add .tracker-add__btn {
+  flex: none;
+}
+
+.expiry-item {
+  flex-wrap: wrap;
+}
+
+.expiry-item .tracker-item__body {
+  flex: 1 1 180px;
+}
+
+.expiry-days {
+  flex: none;
+  min-width: 72px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.expiry-item .status-pill {
+  flex: none;
+}
+
+/* Inventaire des produits ménagers */
+
+.stock-add {
+  align-items: flex-end;
+}
+
+.stock-add .field {
+  flex: 1 1 140px;
+}
+
+.stock-add .tracker-add__btn {
+  flex: none;
+}
+
+.stock-item {
+  flex-wrap: wrap;
+}
+
+.stock-item .tracker-item__body {
+  flex: 1 1 160px;
+}
+
+.stock-qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.stock-qty strong {
+  min-width: 58px;
+  font-size: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stock-qty small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.stock-low {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+@media (max-width: 760px) {
+  .week-planner,
+  .meal-week {
+    grid-template-columns: 1fr;
+  }
+
+  .expiry-days {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .stock-qty {
+    margin-left: auto;
+  }
+}

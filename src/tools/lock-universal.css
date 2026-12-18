@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Lock My File – Universal Compatible
+   Complète securite-fichiers.css (mêmes variables d’accent du modal).
+   ========================================================================== */
+
+.lmf-tool {
+  gap: 18px;
+}
+
+.lmf-tool .sec-drop.is-disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.lmf-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.lmf-tabs .seg__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lmf-tabs .seg__btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.lmf-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lmf-tagline .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--ink);
+}
+
+.lmf-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lmf-panel[hidden] {
+  display: none !important;
+}
+
+.lmf-planfile,
+.lmf-plannote {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.lmf-planfile .icon,
+.lmf-plannote .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+.lmf-planfile strong {
+  overflow-wrap: anywhere;
+}
+
+.lmf-plannote {
+  color: var(--muted);
+}
+
+/* ------------------------------ Progression ------------------------------- */
+
+.lmf-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.12);
+}
+
+.lmf-progress[hidden] {
+  display: none !important;
+}
+
+.lmf-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lmf-progress__head > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lmf-progress__head > strong {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.lmf-progress__track {
+  position: relative;
+  height: 11px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink-soft);
+}
+
+.lmf-progress__bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(135deg, var(--blue) 0 8px, var(--yellow) 8px 16px);
+  transition: width 0.18s ease;
+}
+
+/* ----------------------------- Résultat détaillé -------------------------- */
+
+.lmf-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lmf-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.lmf-bullets .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--sec-ok);
+}
+
+.lmf-bullets span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lmf-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.lmf-notice .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.lmf-notice span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lmf-instructions {
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.lmf-instructions h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.lmf-instructions h4 .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.lmf-instructions ol {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.lmf-instructions li {
+  overflow-wrap: anywhere;
+}
+
+.lmf-tool .sec-actions .btn--ghost {
+  margin-inline: 0;
+}
+
+.lmf-tool .sec-actions [data-copy-name] {
+  flex: 1 1 190px;
+}
+
+@media (max-width: 560px) {
+  .lmf-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lmf-tabs {
+    width: 100%;
+  }
+
+  .lmf-tabs .seg__btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .lmf-tool .sec-actions .btn--ghost {
+    flex: 1 1 100%;
+    width: 100%;
+    margin-inline: 0;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "entrypoint": "worker.js",
+  "compatibilityDate": "2026-12-01",
+  "modules": [
+    { "name": "worker.js", "type": "esm", "path": "worker.js" },
+    { "name": "ai/fetch-proxy.js", "type": "esm", "path": "ai/fetch-proxy.js" },
+    { "name": "ai/relay.js", "type": "esm", "path": "ai/relay.js" },
+    { "name": "ai/caps.js", "type": "esm", "path": "ai/caps.js" },
+    { "name": "ai/providers.js", "type": "esm", "path": "ai/providers.js" },
+    { "name": "ai/tasks.js", "type": "esm", "path": "ai/tasks.js" },
+    { "name": "ai/util.js", "type": "esm", "path": "ai/util.js" },
+    { "name": "ai/skills-docs.js", "type": "esm", "path": "ai/skills-docs.js" },
+    { "name": "ai/skills-daily.js", "type": "esm", "path": "ai/skills-daily.js" },
+    { "name": "ai/skills-creative.js", "type": "esm", "path": "ai/skills-creative.js" },
+    { "name": "ai/weather.js", "type": "esm", "path": "ai/weather.js" },
+    { "name": "ai/weather-proxy.js", "type": "esm", "path": "ai/weather-proxy.js" },
+    { "name": "ai/url-tasks.js", "type": "esm", "path": "ai/url-tasks.js" },
+    { "name": "ai/page-content.js", "type": "esm", "path": "ai/page-content.js" },
+    { "name": "share/router.js", "type": "esm", "path": "share/router.js" },
+    { "name": "share/links.js", "type": "esm", "path": "share/links.js" },
+    { "name": "share/transfers.js", "type": "esm", "path": "share/transfers.js" },
+    { "name": "share/db.js", "type": "esm", "path": "share/db.js" },
+    { "name": "share/pages.js", "type": "esm", "path": "share/pages.js" },
+    { "name": "share/util.js", "type": "esm", "path": "share/util.js" }
+  ],
+  "assetsDirectory": "dist",
+  "spa": false
+}

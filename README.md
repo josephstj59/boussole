@@ -1,0 +1,72 @@
+# Boussole — Outils du quotidien
+
+Boussole réunit **590 outils pratiques dans 25 dossiers thématiques**, dont 78 outils IA, utilisables directement dans le navigateur, sans compte. Les convertisseurs classiques (Audio, Vidéo, Document, Code) fonctionnent localement, sans IA ; le module « Speech to text en direct » s’appuie sur la reconnaissance vocale du navigateur.
+
+## Structure
+
+- `index.html`, `src/` : application front-end (Vite, JavaScript vanilla).
+- `public/` : service worker, manifeste PWA, polices et modules WASM (7-Zip, RAR, AVIF).
+- `worker.js`, `ai/`, `share/` : Worker Cloudflare (relais IA, lecture de pages, météo, partage de fichiers et liens courts).
+- `share/local-adapter.js` : adaptateurs D1/R2 locaux pour Vite et les tests (non déployé).
+- `wrangler.jsonc` : configuration Cloudflare Workers (assets statiques + Worker + liaisons D1/R2).
+- `tests/` : suite de tests Node.
+
+## Développement local
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # suite de tests
+npm run build    # génère ./dist
+```
+
+Les clés facultatives (`GEMINI_API_KEY`, `ARK_API_KEY`, `CLE_API_METEO`, `SAFE_BROWSING_API_KEY`, etc.) se placent dans `.dev.vars` ou dans l’environnement. Voir `.dev.vars.example`.
+
+## Déploiement Cloudflare Workers
+
+Le dépôt est prêt pour **Cloudflare Workers Builds** (déploiement automatique à chaque envoi sur `main`) ou pour un déploiement manuel avec Wrangler.
+
+### Workers Builds (recommandé)
+
+1. Ouvrir le tableau de bord Cloudflare → **Workers & Pages** → **Créer** → **Workers Builds** → **Importer un dépôt**.
+2. Choisir le dépôt GitHub `josephstj59/boussole`, la branche de production `main` et le nom de Worker `boussole` (il doit correspondre à `name` dans `wrangler.jsonc`).
+3. Régler :
+   - Répertoire racine : `/`
+   - Commande de build : `npm run build`
+   - Commande de déploiement : `npx wrangler deploy`
+4. Enregistrer et déployer. Cloudflare installe les dépendances, construit `dist/`, puis déploie le Worker.
+5. Ajouter les secrets facultatifs dans **Settings → Variables and Secrets** du Worker :
+   - `GEMINI_API_KEY` : outils IA (sans clé, ils restent en mode local quand c’est possible).
+   - `CLE_API_METEO` : service météo.
+   - `SAFE_BROWSING_API_KEY` : filtrage des liens courts.
+   - `ARK_API_KEY` : fournisseur IA alternatif.
+
+Au premier déploiement, Wrangler crée automatiquement la base D1 `DB` et le bucket R2 `FILES` déclarés sans identifiant dans `wrangler.jsonc`, puis les relie au Worker. Le site est ensuite disponible sur `https://boussole.<sous-domaine>.workers.dev` et peut être associé à un domaine personnalisé dans Cloudflare.
+
+### Déploiement manuel
+
+```bash
+npm install
+npx wrangler login
+npm run deploy   # npm run build puis wrangler deploy
+```
+
+Pour ajouter un secret :
+
+```bash
+npx wrangler secret put GEMINI_API_KEY
+```
+
+### Vérification locale du Worker
+
+```bash
+npm run build
+npx wrangler dev   # http://localhost:8787
+```
+
+## Fonctionnement hors ligne et sécurité
+
+- Les conversions classiques (Audio, Vidéo, Document, Code) s’effectuent dans le navigateur ; FFmpeg.wasm et les décodeurs sont chargés à la demande.
+- Le service worker met en cache l’interface pour un usage hors ligne.
+- Les clés API restent dans l’environnement du Worker et ne sont jamais envoyées au navigateur.
+- Le partage de fichiers utilise D1 (métadonnées, quotas) et R2 (contenu), avec nettoyage automatique des données expirées.
