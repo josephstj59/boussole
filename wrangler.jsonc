@@ -1,5 +1,5 @@
 {
-  // Configuration Cloudflare Workers de Boussole.
+  // Configuration Cloudflare Workers de Boussole (source de vérité pour Cloudflare).
   // Le Worker sert l’API (/api/ai, /api/fetch, /api/weather, partage /s/:slug
   // et /t/:id) et les fichiers statiques construits dans ./dist par Vite.
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -11,15 +11,20 @@
     "directory": "./dist",
     "binding": "ASSETS"
   },
-  // Les identifiants sont omis volontairement : Wrangler crée la base D1 et
-  // le bucket R2 au premier déploiement, puis les relie au Worker les fois
-  // suivantes (provisionnement automatique Cloudflare).
-  "d1_databases": [
-    { "binding": "DB" }
-  ],
-  "r2_buckets": [
-    { "binding": "FILES" }
-  ],
+  // Le partage de fichiers, les liens courts et les quotas IA durables ont
+  // besoin de D1 (DB) et R2 (FILES). Ces blocs sont commentés par défaut pour
+  // que le premier déploiement Workers Builds réussisse avec le jeton
+  // automatique de Cloudflare, qui n’a pas la permission D1.
+  // Pour activer le stockage, voir la section « Activer le stockage » du
+  // README.md, puis décommentez ces blocs (avec les identifiants des
+  // ressources créées, ou sans identifiant si R2 est activé et que le jeton
+  // de build a la permission D1 Edit) :
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "boussole-db", "database_id": "REMPLACER_PAR_L_ID_D1" }
+  // ],
+  // "r2_buckets": [
+  //   { "binding": "FILES", "bucket_name": "boussole-files" }
+  // ],
   "observability": {
     "enabled": true
   }
