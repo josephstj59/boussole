@@ -6,6 +6,8 @@
      (voir share/router.js ; stockage D1 + R2, sans IA).
    - /api/account/*, /api/calendar/* : compte Google, synchronisation
      Supabase et Google Agenda (voir account/router.js).
+   - /api/youtube/* : téléchargement YouTube MP3/MP4 via une API tierce
+     (voir media/youtube.js).
    La clé API reste dans l’environnement du Worker et n’est jamais envoyée
    au navigateur. */
 
@@ -14,6 +16,7 @@ import { handleAI } from './ai/relay.js';
 import { handleWeather } from './ai/weather-proxy.js';
 import { handleShare } from './share/router.js';
 import { handleAccount } from './account/router.js';
+import { handleYoutube } from './media/youtube.js';
 
 export { isPrivateHost, jsonError } from './ai/fetch-proxy.js';
 export { handleWeather, resetWeatherCache, weatherApiToWmo, owmToWmo } from './ai/weather-proxy.js';
@@ -24,6 +27,7 @@ export { handleAI, getAIStatus, resetAICache } from './ai/relay.js';
 export { handleShare } from './share/router.js';
 export { cleanupShareStorage } from './share/db.js';
 export { handleAccount } from './account/router.js';
+export { handleYoutube } from './media/youtube.js';
 
 const SHARE_PAGE_PATHS = /^\/(?:t|s)(?:\/|$)/;
 
@@ -49,6 +53,12 @@ export default {
       || url.pathname === '/api/calendar/disconnect';
     if (isAccountRoute) {
       return handleAccount(request, env, ctx, url);
+    }
+    const isYoutubeRoute = url.pathname === '/api/youtube/config'
+      || url.pathname === '/api/youtube/download'
+      || url.pathname === '/api/youtube/progress';
+    if (isYoutubeRoute) {
+      return handleYoutube(request, env, ctx, url);
     }
     const isShareRoute = url.pathname === '/api/share/config'
       || url.pathname === '/api/links' || url.pathname.startsWith('/api/links/')

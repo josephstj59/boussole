@@ -16,11 +16,11 @@ const {
 const { AI_TOOLS, AI_TOOL_IDS, AI_FAMILIES, AI_FAMILY_COUNTS, LEGACY_AI_TOOLS } = await import('../src/tools/ia-index.js');
 const { analyzeCsv, slidesDocument, tableToCsv } = await import('../src/lib/doc-tools.js');
 
-test('outils : 590 outils, 78 outils IA et 512 outils locaux/historiques', () => {
-  assert.equal(TOOLS.length, 590);
+test('outils : 592 outils, 78 outils IA et 514 outils locaux/historiques', () => {
+  assert.equal(TOOLS.length, 592);
   assert.equal(AI_TOOLS.length, 78);
   assert.equal(TOOLS.filter((tool) => AI_TOOL_IDS.has(tool.id)).length, 78);
-  assert.equal(TOOLS.filter((tool) => !AI_TOOL_IDS.has(tool.id)).length, 512);
+  assert.equal(TOOLS.filter((tool) => !AI_TOOL_IDS.has(tool.id)).length, 514);
   assert.equal(CATEGORIES.length, 25);
   assert.equal(CATEGORIES[0].id, 'Calculs et conversions');
   const ids = TOOLS.map((tool) => tool.id);
@@ -78,6 +78,21 @@ test('nouvelle vague : 31 nouveaux outils présents dans les bons dossiers', () 
   assert.equal(count, 31);
 });
 
+test('YouTube : YTMP3 et YTMP4 présents dans « Vidéo et YouTube »', () => {
+  for (const [id, prefix] of [['ytmp3', 'YTMP3'], ['ytmp4', 'YTMP4']]) {
+    const tool = getToolById(id);
+    assert.ok(tool, `outil présent : ${id}`);
+    assert.equal(tool.category, 'Vidéo et YouTube');
+    assert.equal(AI_TOOL_IDS.has(id), false, `${id} n’utilise pas l’IA`);
+    assert.ok(tool.title.startsWith(prefix), `titre de ${id}`);
+    assert.equal(typeof tool.render, 'function');
+    assert.equal(typeof tool.init, 'function');
+    assert.ok(tool.description && tool.keywords.length >= 3 && tool.icon, `métadonnées complètes : ${id}`);
+    assert.ok(typeof tool.render() === 'string' && tool.render().length > 200, `rendu non vide : ${id}`);
+  }
+  assert.equal(CATEGORY_COUNTS['Vidéo et YouTube'], 13);
+});
+
 test('classement : chaque outil dans un seul dossier valide, sans dossier vide ni catégorie à 1 outil', () => {
   const labels = new Set(CATEGORIES.map((category) => category.label));
   const slugs = new Set(CATEGORIES.map((category) => category.slug));
@@ -94,7 +109,7 @@ test('classement : chaque outil dans un seul dossier valide, sans dossier vide n
     assert.ok(expected.length >= 2, `dossier utile (au moins 2 outils) : ${category.label} (${expected.length})`);
     total += expected.length;
   }
-  assert.equal(total, 590, 'chaque outil est rangé dans exactement un dossier');
+  assert.equal(total, 592, 'chaque outil est rangé dans exactement un dossier');
   for (const tool of TOOLS) {
     assert.ok(labels.has(tool.category), `catégorie valide pour ${tool.id} : ${tool.category}`);
   }

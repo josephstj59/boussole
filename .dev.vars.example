@@ -24,6 +24,10 @@ ARK_API_KEY=
 CLE_API_METEO=
 # Filtrage des liens courts (facultatif).
 SAFE_BROWSING_API_KEY=
+# Clé RapidAPI pour les outils YTMP3 et YTMP4 (API « YouTube Info & Download »,
+# plan Basic gratuit : 500 unités par jour). Voir la section « Téléchargement
+# YouTube » du README.
+RAPIDAPI_KEY=
 # Surcharges facultatives des modèles.
 GEMINI_MODEL=
 GEMINI_IMAGE_MODEL=

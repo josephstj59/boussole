@@ -148,18 +148,18 @@ export async function buildUrlRequest(payload, fetchImpl) {
 
 /* ------------------------------ YouTube ---------------------------------- */
 
-function parseYoutubeId(input) {
+export function parseYoutubeId(input) {
   let url;
   try {
     url = new URL(String(input || '').trim());
   } catch {
     return '';
   }
-  const host = url.hostname.toLowerCase().replace(/^www\.|^m\./, '');
+  const host = url.hostname.toLowerCase().replace(/^www\.|^m\.|^music\./, '');
   if (!['youtube.com', 'youtu.be', 'youtube-nocookie.com'].includes(host)) return '';
   let id = '';
   if (host === 'youtu.be') id = url.pathname.slice(1).split('/')[0];
-  else if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
+  else if (url.pathname === '/watch' || url.pathname === '/watch/') id = url.searchParams.get('v') || '';
   else {
     const match = /^\/(?:shorts|embed|live|v)\/([^/?#]+)/.exec(url.pathname);
     id = match ? match[1] : '';

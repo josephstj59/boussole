@@ -31,6 +31,7 @@ import { devPlusTools } from './dev-plus.js';
 import { filesPlusTools } from './files-plus.js';
 import { imagesPlusTools } from './images-plus.js';
 import { audioPlusTools } from './audio-plus.js';
+import { youtubeDownloadTools } from './youtube-download.js';
 import { funLocalTools } from './fun-local.js';
 import { shareTools } from './share.js';
 import { converterTools } from './converters.js';
@@ -100,6 +101,7 @@ export const TOOLS = [
   ...filesPlusTools,
   ...imagesPlusTools,
   ...audioPlusTools,
+  ...youtubeDownloadTools,
   ...funLocalTools,
   ...shareTools,
   ...converterTools,

@@ -74,7 +74,10 @@ function pageRelayPlugin() {
           || pathname === '/s' || pathname.startsWith('/s/')
           || pathname === '/api/transfers' || pathname.startsWith('/api/transfers/')
           || pathname === '/t' || pathname.startsWith('/t/');
-        if (!isAiRoute && !isShareRoute && !isAccountRoute) return next();
+        const isYoutubeRoute = pathname === '/api/youtube/config'
+          || pathname === '/api/youtube/download'
+          || pathname === '/api/youtube/progress';
+        if (!isAiRoute && !isShareRoute && !isAccountRoute && !isYoutubeRoute) return next();
         try {
           // Derrière le proxy de prévisualisation, l’en-tête Host est l’adresse
           // interne du serveur Vite. On reconstruit l’origine publique à partir
@@ -131,6 +134,7 @@ function pageRelayPlugin() {
             GOOGLE_CLIENT_ID: devEnv('GOOGLE_CLIENT_ID'),
             GOOGLE_CLIENT_SECRET: devEnv('GOOGLE_CLIENT_SECRET'),
             TOKEN_ENCRYPTION_KEY: devEnv('TOKEN_ENCRYPTION_KEY'),
+            RAPIDAPI_KEY: devEnv('RAPIDAPI_KEY'),
             DB: localShare?.DB,
             FILES: localShare?.FILES,
             BOUSSOLE_DEV: localShare ? '1' : '',

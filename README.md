@@ -1,12 +1,12 @@
 # Boussole — Outils du quotidien
 
-Boussole réunit **590 outils pratiques dans 25 dossiers thématiques**, dont 78 outils IA, utilisables directement dans le navigateur, sans compte. Les convertisseurs classiques (Audio, Vidéo, Document, Code) fonctionnent localement, sans IA ; le module « Speech to text en direct » s’appuie sur la reconnaissance vocale du navigateur.
+Boussole réunit **592 outils pratiques dans 25 dossiers thématiques**, dont 78 outils IA, utilisables directement dans le navigateur, sans compte. Les convertisseurs classiques (Audio, Vidéo, Document, Code) fonctionnent localement, sans IA ; le module « Speech to text en direct » s’appuie sur la reconnaissance vocale du navigateur. Deux outils en ligne, **YTMP3** et **YTMP4** (dossier « Vidéo et YouTube »), préparent le téléchargement d’une vidéo YouTube en audio MP3 ou en vidéo MP4 via une API tierce, avec la clé facultative `RAPIDAPI_KEY`.
 
 ## Structure
 
 - `index.html`, `src/` : application front-end (Vite, JavaScript vanilla).
 - `public/` : service worker, manifeste PWA, polices et modules WASM (7-Zip, RAR, AVIF).
-- `worker.js`, `ai/`, `share/` : Worker Cloudflare (relais IA, lecture de pages, météo, partage de fichiers et liens courts).
+- `worker.js`, `ai/`, `share/`, `account/`, `media/` : Worker Cloudflare (relais IA, lecture de pages, météo, partage de fichiers et liens courts, compte Google et Agenda, téléchargement YouTube).
 - `share/local-adapter.js` : adaptateurs D1/R2 locaux pour Vite et les tests (non déployé).
 - `wrangler.jsonc` : configuration Cloudflare Workers (assets statiques + Worker ; stockage D1/R2 optionnel en commentaire).
 - `tests/` : suite de tests Node.
@@ -23,7 +23,7 @@ npm test         # suite de tests
 npm run build    # génère ./dist
 ```
 
-Les clés facultatives (`GEMINI_API_KEY`, `ARK_API_KEY`, `CLE_API_METEO`, `SAFE_BROWSING_API_KEY`, etc.) se placent dans `.dev.vars` ou dans l’environnement. Voir `.dev.vars.example`.
+Les clés facultatives (`GEMINI_API_KEY`, `ARK_API_KEY`, `CLE_API_METEO`, `SAFE_BROWSING_API_KEY`, `RAPIDAPI_KEY`, etc.) se placent dans `.dev.vars` ou dans l’environnement. Voir `.dev.vars.example`.
 
 ## Déploiement Cloudflare Workers
 
@@ -42,6 +42,7 @@ Le dépôt est prêt pour **Cloudflare Workers Builds** (déploiement automatiqu
    - `GEMINI_API_KEY` : outils IA (sans clé, ils restent en mode local quand c’est possible).
    - `CLE_API_METEO` : service météo.
    - `SAFE_BROWSING_API_KEY` : filtrage des liens courts.
+   - `RAPIDAPI_KEY` : outils YTMP3 et YTMP4 (API tierce YouTube Info & Download sur RapidAPI, plan gratuit). Voir « Téléchargement YouTube » ci-dessous.
    - `ARK_API_KEY` : fournisseur IA alternatif.
 
 Aucun stockage n’est nécessaire pour cette première mise en ligne : elle fonctionne avec le jeton généré automatiquement par Workers Builds. Le site est disponible sur `https://boussole.<sous-domaine>.workers.dev` et peut être associé à un domaine personnalisé dans Cloudflare.
@@ -89,6 +90,17 @@ npx wrangler dev   # http://localhost:8787
 ```
 
 `wrangler dev` utilise le même runtime Cloudflare (workerd) que la production. Les blocs D1/R2 commentés peuvent être décommentés pour tester le partage en local (ressources simulées par Wrangler).
+
+## Téléchargement YouTube (YTMP3 / YTMP4)
+
+Les outils **YTMP3** et **YTMP4** (dossier « Vidéo et YouTube ») demandent au Worker de préparer le fichier avec l’API tierce **YouTube Info & Download API** hébergée sur RapidAPI, puis téléchargent le fichier directement depuis le lien temporaire fourni par ce service (aucun fichier ne transite par Boussole). Sans clé, les deux outils affichent un message clair et restent désactivés.
+
+1. Créer un compte gratuit sur RapidAPI, puis ouvrir la fiche de l’API : <https://rapidapi.com/valsuttlej53/api/youtube-info-download-api>.
+2. S’abonner au plan **Basic (0 $, gratuit)** : 500 unités par jour, soit environ 125 téléchargements MP3 ou MP4 par jour (4 unités par téléchargement jusqu’à 1080p).
+3. Copier la clé `X-RapidAPI-Key` affichée dans le bloc de code de l’onglet **Endpoints** (ou dans le tableau de bord RapidAPI → **API Keys**).
+4. Dans Cloudflare → Worker `boussole` → **Settings → Variables and Secrets**, ajouter `RAPIDAPI_KEY` (type Secret) pour la production, puis déployer ou relancer le dernier déploiement.
+
+Limites et cadre : le plan gratuit est plafonné à 500 unités par jour ; une fois le quota atteint, l’API refuse les demandes et les outils l’indiquent clairement. Les liens de téléchargement renvoyés par le service sont temporaires. Le Worker limite aussi les conversions par connexion (15 par tranche de 10 minutes). Téléchargez uniquement des contenus que vous avez le droit d’utiliser (vos propres vidéos, licence Creative Commons, ou contenus pour lesquels YouTube propose un téléchargement) : YouTube interdit le téléchargement non autorisé dans ses conditions d’utilisation.
 
 ## Fonctionnement hors ligne et sécurité
 

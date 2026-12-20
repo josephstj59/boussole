@@ -578,6 +578,38 @@
   tab-size: 2;
 }
 
+/* Téléchargement YouTube (YTMP3 / YTMP4) */
+
+.ytdl-tool form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ytdl-thumb {
+  margin-bottom: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-soft);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.ytdl-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ytdl-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 /* Fausse fenêtre d’erreur (outil humoristique) */
 
 .plus-fake-window {

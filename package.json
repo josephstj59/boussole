@@ -2,7 +2,7 @@
   "name": "boussole-outils",
   "version": "1.0.0",
   "private": true,
-  "description": "Boussole — 590 outils pratiques rangés dans 25 dossiers thématiques, dont 78 outils IA, dans le navigateur, sans compte.",
+  "description": "Boussole — 592 outils pratiques rangés dans 25 dossiers thématiques, dont 78 outils IA, dans le navigateur, sans compte.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",

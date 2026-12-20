@@ -265,6 +265,7 @@ export const TOOL_GROUPS = {
     'generateur-titres-youtube', 'generateur-idees-videos', 'generateur-script-video',
     'generateur-noms-chaines', 'createur-miniatures', 'generateur-miniatures-youtube', 'resumer-video-youtube',
     'generer-sous-titres', 'generer-scripts-video', 'generer-idees-videos', 'generer-descriptions-youtube',
+    'ytmp3', 'ytmp4',
   ],
   'Internet et URL': [
     'qrcode', 'qr-code-wifi', 'verificateur-ip', 'calculateur-sous-reseau',
