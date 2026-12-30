@@ -16,11 +16,11 @@ const {
 const { AI_TOOLS, AI_TOOL_IDS, AI_FAMILIES, AI_FAMILY_COUNTS, LEGACY_AI_TOOLS } = await import('../src/tools/ia-index.js');
 const { analyzeCsv, slidesDocument, tableToCsv } = await import('../src/lib/doc-tools.js');
 
-test('outils : 592 outils, 78 outils IA et 514 outils locaux/historiques', () => {
-  assert.equal(TOOLS.length, 592);
+test('outils : 633 outils, 78 outils IA et 555 outils locaux/historiques', () => {
+  assert.equal(TOOLS.length, 633);
   assert.equal(AI_TOOLS.length, 78);
   assert.equal(TOOLS.filter((tool) => AI_TOOL_IDS.has(tool.id)).length, 78);
-  assert.equal(TOOLS.filter((tool) => !AI_TOOL_IDS.has(tool.id)).length, 514);
+  assert.equal(TOOLS.filter((tool) => !AI_TOOL_IDS.has(tool.id)).length, 555);
   assert.equal(CATEGORIES.length, 25);
   assert.equal(CATEGORIES[0].id, 'Calculs et conversions');
   const ids = TOOLS.map((tool) => tool.id);
@@ -90,7 +90,7 @@ test('YouTube : YTMP3 et YTMP4 présents dans « Vidéo et YouTube »', () => {
     assert.ok(tool.description && tool.keywords.length >= 3 && tool.icon, `métadonnées complètes : ${id}`);
     assert.ok(typeof tool.render() === 'string' && tool.render().length > 200, `rendu non vide : ${id}`);
   }
-  assert.equal(CATEGORY_COUNTS['Vidéo et YouTube'], 13);
+  assert.equal(CATEGORY_COUNTS['Vidéo et YouTube'], 18);
 });
 
 test('classement : chaque outil dans un seul dossier valide, sans dossier vide ni catégorie à 1 outil', () => {
@@ -109,7 +109,7 @@ test('classement : chaque outil dans un seul dossier valide, sans dossier vide n
     assert.ok(expected.length >= 2, `dossier utile (au moins 2 outils) : ${category.label} (${expected.length})`);
     total += expected.length;
   }
-  assert.equal(total, 592, 'chaque outil est rangé dans exactement un dossier');
+  assert.equal(total, 633, 'chaque outil est rangé dans exactement un dossier');
   for (const tool of TOOLS) {
     assert.ok(labels.has(tool.category), `catégorie valide pour ${tool.id} : ${tool.category}`);
   }
@@ -118,14 +118,18 @@ test('classement : chaque outil dans un seul dossier valide, sans dossier vide n
   assert.equal(CATEGORY_COUNTS['Intelligence artificielle'], 22);
   const aiInIA = TOOLS.filter((tool) => AI_TOOL_IDS.has(tool.id) && tool.category === 'Intelligence artificielle');
   assert.equal(aiInIA.length, 22);
-  assert.equal(CATEGORY_COUNTS['Audio et musique'], 9);
-  assert.equal(CATEGORY_COUNTS['Jeux et divertissement'], 50);
-  assert.equal(CATEGORY_COUNTS['Sites Web et SEO'], 16);
+  assert.equal(CATEGORY_COUNTS['Audio et musique'], 14);
+  assert.equal(CATEGORY_COUNTS['Jeux et divertissement'], 58);
+  assert.equal(CATEGORY_COUNTS['Sites Web et SEO'], 22);
   assert.equal(CATEGORY_COUNTS['Internet et URL'], 8);
   assert.equal(CATEGORY_COUNTS['Convertisseurs de fichiers'], 129);
-  assert.equal(CATEGORY_COUNTS['Développement et programmation'], 10);
+  assert.equal(CATEGORY_COUNTS['Développement et programmation'], 16);
   assert.equal(CATEGORY_COUNTS['Fichiers et archives'], 10);
-  assert.equal(CATEGORY_COUNTS['Images et photographie'], 30);
+  assert.equal(CATEGORY_COUNTS['Images et photographie'], 36);
+  assert.equal(CATEGORY_COUNTS['Organisation et productivité'], 25);
+  assert.equal(CATEGORY_COUNTS['Temps, dates et calendriers'], 18);
+  assert.equal(CATEGORY_COUNTS['Maison et quotidien'], 20);
+  assert.equal(CATEGORY_COUNTS['Voyage et mobilité'], 25);
   assert.equal(CATEGORY_COUNTS['PDF et documents'], 12);
   assert.equal(CATEGORY_COUNTS['Partage et liens'], 2);
   assert.equal(CATEGORY_COUNTS['Sécurité et confidentialité'], 21);
@@ -245,4 +249,66 @@ test('outils documents : statistiques CSV et présentation HTML', () => {
   assert.ok(html.includes('data-slide="1"'));
   assert.ok(html.includes('<li>b</li>'));
   assert.ok(tableToCsv(['A', 'B'], [['1 ; 2', '3']]).includes('"1 ; 2"'));
+});
+
+test('vague 50 outils : 41 nouveaux outils locaux rangés dans les bons dossiers', () => {
+  const expected = {
+    'Sites Web et SEO': ['website-down-checker', 'website-tech-detector', 'website-font-finder', 'sitemap-visualizer', 'http-header-inspector', 'responsive-website-tester'],
+    'Images et photographie': ['seamless-texture-generator', '3d-anaglyph-generator', 'contact-sheet-generator', 'halftone-generator', 'pattern-generator', 'photo-mosaic-generator'],
+    'Audio et musique': ['audio-speed-changer', 'audio-reverse', 'audio-bass-booster', 'audio-pitch-changer', 'audio-equalizer'],
+    'Vidéo et YouTube': ['video-reverse', 'video-frame-extractor', 'video-loop-generator', 'subtitle-srt-editor', 'subtitle-synchronizer'],
+    'Maison et quotidien': ['level-tool', 'morse-flashlight'],
+    'Voyage et mobilité': ['digital-compass'],
+    'Temps, dates et calendriers': ['interval-timer'],
+    'Organisation et productivité': ['seating-plan-generator'],
+    'Jeux et divertissement': ['tournament-bracket', 'my-life-rpg', 'useless-certificate-generator', 'conspiracy-board', 'fake-wanted-generator', 'chaos-button', 'random-universe-generator', 'useless-machine'],
+    'Développement et programmation': ['jwt-decoder', 'css-animation-generator', 'box-shadow-generator', 'svg-path-editor', 'cron-expression-generator', 'ascii-art-generator'],
+  };
+  let count = 0;
+  for (const [category, ids] of Object.entries(expected)) {
+    for (const id of ids) {
+      const tool = getToolById(id);
+      assert.ok(tool, `nouvel outil présent : ${id}`);
+      assert.equal(tool.category, category, `dossier attendu pour ${id}`);
+      assert.equal(AI_TOOL_IDS.has(id), false, `${id} est un outil local sans IA`);
+      assert.equal(typeof tool.render, 'function');
+      assert.equal(typeof tool.init, 'function');
+      assert.ok(tool.title && tool.description && tool.icon && tool.keywords.length > 0, `métadonnées complètes : ${id}`);
+      const html = tool.render();
+      assert.ok(typeof html === 'string' && html.length > 300, `rendu non vide : ${id}`);
+      count += 1;
+    }
+  }
+  assert.equal(count, 41);
+  const responsiveHtml = getToolById('responsive-website-tester').render();
+  assert.ok(responsiveHtml.includes('id="rwt-consent"'), 'capture de secours soumise à autorisation explicite');
+});
+
+test('vague 50 outils : les 9 doublons existants sont complétés', async () => {
+  const { generateUuidV4, generateUuidV7 } = await import('../src/tools/technique.js');
+  const uuidHtml = getToolById('generateur-uuid').render();
+  assert.ok(uuidHtml.includes('value="v7"') && uuidHtml.includes('value="v4"'), 'choix v4 / v7 proposé');
+  assert.ok(uuidHtml.includes('nodashes') && uuidHtml.includes('upper'));
+  const before = Date.now();
+  const v7a = generateUuidV7().replace(/-/g, '');
+  const v7b = generateUuidV7().replace(/-/g, '');
+  assert.match(v7a, /^[0-9a-f]{32}$/);
+  assert.equal(v7a[12], '7', 'chiffre de version v7');
+  assert.ok(Number.parseInt(v7a.slice(0, 12), 16) >= before - 5 && Number.parseInt(v7a.slice(0, 12), 16) <= Date.now(), 'horodatage 48 bits en tête');
+  assert.notEqual(v7a, v7b);
+  const v4 = generateUuidV4();
+  assert.match(v4, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+
+  const chronoHtml = getToolById('chronometre').render();
+  assert.ok(chronoHtml.includes('data-chrono-copy') && chronoHtml.includes('data-chrono-export'));
+  const wheelHtml = getToolById('roue-fortune').render();
+  assert.ok(wheelHtml.includes('data-wheel="reset"'));
+  const regexHtml = getToolById('testeur-regex').render();
+  assert.ok(regexHtml.includes('regex-copy') && regexHtml.includes('regex-reset'));
+  const { md5Hex } = await import('../src/tools/securite.js');
+  assert.equal(md5Hex('abc'), '900150983cd24fb0d6963f7d28e17f72');
+  assert.equal(md5Hex('Boussole'), md5Hex('Boussole').toLowerCase());
+  const hashHtml = getToolById('hash-sha256').render();
+  assert.ok(hashHtml.includes('value="MD5"') && hashHtml.includes('value="SHA-512"') && hashHtml.includes('value="SHA-1"'), 'algorithmes MD5, SHA-512 et SHA-1 proposés');
+  assert.match(hashHtml, /Calculer l’empreinte/);
 });

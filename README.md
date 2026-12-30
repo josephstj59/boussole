@@ -1,6 +1,6 @@
 # Boussole — Outils du quotidien
 
-Boussole réunit **592 outils pratiques dans 25 dossiers thématiques**, dont 78 outils IA, utilisables directement dans le navigateur, sans compte. Les convertisseurs classiques (Audio, Vidéo, Document, Code) fonctionnent localement, sans IA ; le module « Speech to text en direct » s’appuie sur la reconnaissance vocale du navigateur. Deux outils en ligne, **YTMP3** et **YTMP4** (dossier « Vidéo et YouTube »), préparent le téléchargement d’une vidéo YouTube en audio MP3 ou en vidéo MP4 via une API tierce, avec la clé facultative `RAPIDAPI_KEY`.
+Boussole réunit **633 outils pratiques dans 25 dossiers thématiques**, dont 78 outils IA, utilisables directement dans le navigateur, sans compte. Les convertisseurs classiques (Audio, Vidéo, Document, Code) fonctionnent localement, sans IA ; le module « Speech to text en direct » s’appuie sur la reconnaissance vocale du navigateur. Deux outils en ligne, **YTMP3** et **YTMP4** (dossier « Vidéo et YouTube »), préparent le téléchargement d’une vidéo YouTube en audio MP3 ou en vidéo MP4 via une API tierce, avec la clé facultative `RAPIDAPI_KEY`.
 
 ## Structure
 

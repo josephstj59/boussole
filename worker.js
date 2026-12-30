@@ -8,6 +8,8 @@
      Supabase et Google Agenda (voir account/router.js).
    - /api/youtube/* : téléchargement YouTube MP3/MP4 via une API tierce
      (voir media/youtube.js).
+   - /api/site/inspect : inspection d’un site public (statut, en-têtes, HTML)
+     pour les outils de vérification de sites (voir site/inspect.js).
    La clé API reste dans l’environnement du Worker et n’est jamais envoyée
    au navigateur. */
 
@@ -17,6 +19,7 @@ import { handleWeather } from './ai/weather-proxy.js';
 import { handleShare } from './share/router.js';
 import { handleAccount } from './account/router.js';
 import { handleYoutube } from './media/youtube.js';
+import { handleSiteInspect } from './site/inspect.js';
 
 export { isPrivateHost, jsonError } from './ai/fetch-proxy.js';
 export { handleWeather, resetWeatherCache, weatherApiToWmo, owmToWmo } from './ai/weather-proxy.js';
@@ -28,6 +31,7 @@ export { handleShare } from './share/router.js';
 export { cleanupShareStorage } from './share/db.js';
 export { handleAccount } from './account/router.js';
 export { handleYoutube } from './media/youtube.js';
+export { handleSiteInspect } from './site/inspect.js';
 
 const SHARE_PAGE_PATHS = /^\/(?:t|s)(?:\/|$)/;
 
@@ -45,6 +49,9 @@ export default {
     }
     if (url.pathname === '/api/weather') {
       return handleWeather(request, env);
+    }
+    if (url.pathname === '/api/site/inspect') {
+      return handleSiteInspect(request);
     }
     const isAccountRoute = url.pathname === '/api/account/config'
       || url.pathname === '/api/account/status'

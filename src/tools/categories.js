@@ -255,17 +255,20 @@ export const TOOL_GROUPS = {
     'createur-cartes-visite', 'signatures-visuelles', 'extraction-couleurs',
     'createur-gif', 'compresseur-gif', 'cartes-personnalisees',
     'image-metadata-viewer', 'image-comparison', 'image-pixel-art', 'image-blur', 'sprite-sheet-generator', 'gif-frame-extractor',
+    'seamless-texture-generator', '3d-anaglyph-generator', 'contact-sheet-generator', 'halftone-generator', 'pattern-generator', 'photo-mosaic-generator',
   ],
   'Audio et musique': [
     'speech-to-text', 'transcrire-audio', 'resumer-enregistrement', 'identifier-langue-audio', 'traduire-transcription',
     'generer-scripts-podcast', 'creer-voix-synthetique',
     'audio-waveform', 'audio-silence-detector',
+    'audio-speed-changer', 'audio-reverse', 'audio-bass-booster', 'audio-pitch-changer', 'audio-equalizer',
   ],
   'Vidéo et YouTube': [
     'generateur-titres-youtube', 'generateur-idees-videos', 'generateur-script-video',
     'generateur-noms-chaines', 'createur-miniatures', 'generateur-miniatures-youtube', 'resumer-video-youtube',
     'generer-sous-titres', 'generer-scripts-video', 'generer-idees-videos', 'generer-descriptions-youtube',
     'ytmp3', 'ytmp4',
+    'video-reverse', 'video-frame-extractor', 'video-loop-generator', 'subtitle-srt-editor', 'subtitle-synchronizer',
   ],
   'Internet et URL': [
     'qrcode', 'qr-code-wifi', 'verificateur-ip', 'calculateur-sous-reseau',
@@ -276,6 +279,7 @@ export const TOOL_GROUPS = {
     'extraire-infos-page', 'faq-depuis-url', 'expliquer-site', 'analyser-seo', 'detecter-problemes-seo',
     'descriptions-sites', 'generer-titres-mots-cles', 'comparer-sites',
     'website-screenshot', 'favicon-finder', 'website-color-extractor',
+    'website-down-checker', 'website-tech-detector', 'website-font-finder', 'sitemap-visualizer', 'http-header-inspector', 'responsive-website-tester',
   ],
   'Réseaux sociaux': [
     'generateur-hashtags', 'generateur-legende-instagram', 'generateur-bio', 'generateur-description-tiktok',
@@ -294,6 +298,7 @@ export const TOOL_GROUPS = {
     'generateur-uuid', 'testeur-regex',
     'timestamp-unix', 'verificateur-contraste', 'generateur-tableaux', 'expliquer-html', 'generer-html',
     'creer-page-web', 'json-diff', 'html-diff',
+    'jwt-decoder', 'css-animation-generator', 'box-shadow-generator', 'svg-path-editor', 'cron-expression-generator', 'ascii-art-generator',
   ],
   'Convertisseurs de fichiers': [
     ...CONVERTER_SPECS.map((spec) => spec.id),
@@ -312,12 +317,14 @@ export const TOOL_GROUPS = {
     'liste-souhaits', 'liste-a-plus-tard', 'suivi-objectifs', 'suivi-routines', 'objectifs-quotidiens',
     'planning-hebdomadaire', 'tableau-kanban', 'suivi-progression', 'melangeur-listes', 'trieur-listes',
     'suppresseur-doublons', 'tableaux-comparatifs', 'planificateur-journee', 'generer-listes-taches',
+    'seating-plan-generator',
   ],
   'Temps, dates et calendriers': [
     'minuteur', 'dates', 'age', 'fuseaux', 'calculatrice-duree', 'calendrier-mensuel',
     'calendrier-hebdomadaire', 'chronometre', 'pomodoro', 'compte-a-rebours', 'temps-travail',
     'horloge-mondiale', 'calendrier-perpetuel', 'jours-ouvres', 'jours-feries', 'semaines-entre-dates',
     'decalage-horaire',
+    'interval-timer',
   ],
   'Santé et bien-être': [
     'imc', 'respiration', 'sommeil', 'energie', 'gestionnaire-habitudes', 'besoins-caloriques',
@@ -331,6 +338,7 @@ export const TOOL_GROUPS = {
     'checklist-demenagement', 'calcul-cartons', 'calcul-peinture', 'calcul-papier-peint', 'calcul-carrelage',
     'calcul-surface-sol', 'consommation-eau', 'calcul-chauffage', 'planning-entretien', 'assistant-jardinage',
     'reconnaitre-plantes', 'assistant-animaux', 'assistant-bricolage',
+    'level-tool', 'morse-flashlight',
   ],
   'Cuisine et alimentation': [
     'cuisine', 'cafe', 'liste-courses', 'gestionnaire-repas', 'menus-semaine', 'portions-recettes',
@@ -344,6 +352,7 @@ export const TOOL_GROUPS = {
     'liste-valise', 'checklist-voyage', 'planning-voyage', 'duree-sejour', 'budget-quotidien',
     'partage-depenses-voyage', 'generateur-itineraires', 'carnet-voyage', 'compte-a-rebours-depart',
     'assistant-voyage', 'ia-generateur-itineraires',
+    'digital-compass',
   ],
   'Études et apprentissage': [
     'tables-multiplication', 'moyenne-scolaire', 'moyenne-coefficients', 'simulateur-notes', 'mention-bac',
@@ -375,6 +384,8 @@ export const TOOL_GROUPS = {
     'photo-dit-de-moi', 'conspiracy-generator', 'fake-news-generator', 'fortune-teller',
     'fake-browser-history', 'fake-error-generator', 'fake-system-info', 'internet-drama-generator',
     'password-personality', 'fake-loading-screen', 'useless-button-generator', 'internet-chaos-generator',
+    'tournament-bracket', 'my-life-rpg', 'useless-certificate-generator', 'conspiracy-board', 'fake-wanted-generator',
+    'chaos-button', 'random-universe-generator', 'useless-machine',
   ],
   'Partage et liens': [
     'file-transfer', 'link-shortener',

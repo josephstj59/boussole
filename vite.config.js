@@ -63,7 +63,7 @@ function pageRelayPlugin() {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const pathname = (req.url || '').split('?')[0];
-        const isAiRoute = pathname === '/api/fetch' || pathname === '/api/ai' || pathname === '/api/weather';
+        const isAiRoute = pathname === '/api/fetch' || pathname === '/api/ai' || pathname === '/api/weather' || pathname === '/api/site/inspect';
         const isAccountRoute = pathname === '/api/account/config'
           || pathname === '/api/account/status'
           || pathname === '/api/calendar/connect'

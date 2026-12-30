@@ -434,3 +434,93 @@ export function convertMedia(job) {
   // unique, deux conversions simultanées écraseraient leurs fichiers temporaires.
   return enqueue(() => runConversion(job));
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Travaux personnalisés (outils audio/vidéo : vitesse, boucle, inversion…)  */
+/* -------------------------------------------------------------------------- */
+
+function friendlyCustomError(log, kind, target) {
+  const lower = String(log || '').toLowerCase();
+  if (/no such filter|filter .* not found|option .* not found|error initializing filter|failed to set value|undefined constant|invalid option/i.test(lower)) {
+    return 'Ce réglage n’est pas pris en charge par le moteur audio/vidéo intégré. Essayez une autre valeur ou un autre format.';
+  }
+  return friendlyMediaError(log, { kind, to: target });
+}
+
+async function runCustomJob(job) {
+  const { file, bytes, outputExt = 'bin', mime = 'application/octet-stream', buildArgs, progress: onProgress, kind = 'audio' } = job || {};
+  if (!file || !bytes || typeof buildArgs !== 'function') throw new ConversionError('Fichier ou traitement manquant.');
+  const progress = typeof onProgress === 'function' ? onProgress : () => {};
+  let lastReported = -1;
+  const report = (value) => {
+    const next = clamp01(value);
+    if (next < lastReported) return;
+    lastReported = next;
+    try { progress(next); } catch { /* ignoré */ }
+  };
+
+  report(0.01);
+  const ffmpeg = await ensureEngine((fraction) => report(0.02 + clamp01(fraction) * 0.23));
+  report(0.27);
+
+  const inputExt = (extOf(file.name) || 'bin').replace(/[^a-z0-9]/gi, '').slice(0, 8) || 'bin';
+  const cleanExt = String(outputExt).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 8) || 'bin';
+  const inputName = `/input.${inputExt}`;
+  const outputName = `/output.${cleanExt}`;
+  const jobState = { logs: [], reportProgress: report, lastProgress: 0 };
+  let wroteInput = false;
+  let fatal = false;
+
+  activeJob = jobState;
+  try {
+    await ffmpeg.writeFile(inputName, bytes.slice());
+    wroteInput = true;
+    report(0.29);
+    jobState.logs = [];
+    const args = buildArgs(inputName, outputName);
+    const code = await ffmpeg.exec(args);
+    const log = jobState.logs.join('\n');
+    if (code !== 0) {
+      fatal = true;
+      const error = new ConversionError(friendlyCustomError(log, kind, cleanExt));
+      error.engineLog = log;
+      throw error;
+    }
+    report(0.95);
+    let data;
+    try {
+      data = await ffmpeg.readFile(outputName);
+    } catch {
+      fatal = true;
+      throw new ConversionError('Le moteur n’a produit aucun fichier lisible. Vérifiez le format du fichier et les réglages.');
+    }
+    const outBytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    if (!outBytes.length) throw new ConversionError('Le fichier produit est vide. Vérifiez le fichier source et les réglages.');
+    report(1);
+    return { bytes: outBytes, mime, ext: cleanExt, name: `${baseName(file.name, 'media')}-boussole.${cleanExt}`, engineLog: log };
+  } catch (error) {
+    if (error instanceof ConversionError) {
+      if (fatal) await resetEngine(ffmpeg);
+      throw error;
+    }
+    const log = jobState.logs.join('\n');
+    console.warn('Erreur de traitement audio/vidéo', error);
+    await resetEngine(ffmpeg);
+    const wrapped = new ConversionError(friendlyCustomError(`${log}\n${error?.message || ''}`, kind, cleanExt));
+    wrapped.engineLog = log;
+    throw wrapped;
+  } finally {
+    activeJob = null;
+    try { if (wroteInput) await ffmpeg.deleteFile(inputName); } catch { /* ignoré */ }
+    try { await ffmpeg.deleteFile(outputName); } catch { /* ignoré */ }
+  }
+}
+
+/**
+ * Exécute une commande FFmpeg.wasm personnalisée, sérialisée avec les conversions.
+ * buildArgs(inputName, outputName) renvoie la liste complète des arguments.
+ * @returns {Promise<{ bytes: Uint8Array, mime: string, ext: string, name: string, engineLog: string }>}
+ */
+export function runFfmpegJob(job) {
+  return enqueue(() => runCustomJob(job));
+}
