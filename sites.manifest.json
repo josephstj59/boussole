@@ -21,7 +21,14 @@
     { "name": "share/transfers.js", "type": "esm", "path": "share/transfers.js" },
     { "name": "share/db.js", "type": "esm", "path": "share/db.js" },
     { "name": "share/pages.js", "type": "esm", "path": "share/pages.js" },
-    { "name": "share/util.js", "type": "esm", "path": "share/util.js" }
+    { "name": "share/util.js", "type": "esm", "path": "share/util.js" },
+    { "name": "account/router.js", "type": "esm", "path": "account/router.js" },
+    { "name": "account/http.js", "type": "esm", "path": "account/http.js" },
+    { "name": "account/calendar.js", "type": "esm", "path": "account/calendar.js" },
+    { "name": "account/crypto.js", "type": "esm", "path": "account/crypto.js" },
+    { "name": "shared/calendar-model.js", "type": "esm", "path": "shared/calendar-model.js" },
+    { "name": "media/youtube.js", "type": "esm", "path": "media/youtube.js" },
+    { "name": "site/inspect.js", "type": "esm", "path": "site/inspect.js" }
   ],
   "assetsDirectory": "dist",
   "spa": false
